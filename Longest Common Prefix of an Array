@@ -1,0 +1,163 @@
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+      if(strs==null||strs.length==0)
+      return "";
+
+      String prefix=strs[0];
+
+      for(int i=1;i<strs.length;i++){
+        while(strs[i].indexOf(prefix)!=0){
+            prefix=prefix.substring(0,prefix.length()-1);
+            if(prefix.isEmpty()){
+                return "";
+            }
+        }
+      }
+      return prefix;
+    }
+}
+
+
+EXPLANATION
+
+VERY CLEAR EXPLANATION, STEP BY STEP
+👉 1. for (int i = 1; i < strs.length; i++)
+
+This loop runs through all strings starting from the second one.
+
+Why from index 1?
+Because we already used index 0 as prefix.
+
+Example:
+
+["flower", "flow", "flight"]
+ prefix  word1    word2
+
+
+prefix = "flower"
+
+Now we compare with:
+
+i=1 → "flow"
+
+i=2 → "flight"
+
+👉 2. while (strs[i].indexOf(prefix) != 0)
+
+This means:
+
+⚠️ If the current word does NOT start with prefix, reduce the prefix.
+
+
+
+Example:
+
+Current word: "flow"
+prefix: "flower"
+
+Does "flow".indexOf("flower") == 0?
+No.
+
+So reduce prefix.
+
+👉 3. prefix = prefix.substring(0, prefix.length() - 1);
+
+This line removes the last character of prefix.
+
+Example:
+prefix = "flower"
+
+It becomes:
+
+"flowe"
+
+then "flow"
+
+then check again.
+
+👉 4. if (prefix.isEmpty()) return "";
+
+If prefix becomes "" (empty),
+there is no common prefix, so return "".
+
+Example:
+["dog", "racecar", "car"]
+
+prefix becomes:
+
+"dog"
+
+"do"
+
+"d"
+
+""
+return ""
+
+👉 5. return prefix;
+
+After checking all strings, the remaining prefix is the answer.
+
+⭐ NOW LET’S DO A FULL EASY WALKTHROUGH
+Input:
+["flower", "flow", "flight"]
+
+Step 1:
+
+prefix = "flower"
+
+Step 2:
+
+Compare with "flow"
+
+Check:
+
+"flow".indexOf("flower") != 0  → TRUE
+
+
+So shorten prefix:
+
+"flower" → "flowe"
+
+"flowe" → "flow"
+
+Now check:
+
+"flow".indexOf("flow") == 0  → TRUE
+
+
+Stop reducing.
+
+prefix now = "flow"
+
+Step 3:
+
+Compare with "flight"
+
+Check:
+
+"flight".indexOf("flow") != 0 → TRUE
+
+
+Reduce prefix:
+
+"flow" → "flo"
+
+"flo" → "fl"
+
+Check:
+
+"flight".indexOf("fl") == 0 → TRUE
+
+
+Stop reducing.
+
+prefix = "fl"
+
+Step 4:
+
+No more words.
+
+Return:
+
+"fl"
